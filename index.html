@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6a24a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='25' font-weight='900' fill='%23101114'%3ECD%3C/text%3E%3C/svg%3E" />
+  <title>CASE//DROP — Standoff 2 Case Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Case Drop home"><span class="brand-mark">C<span>//</span>D</span><span class="brand-name">CASE<span>//</span>DROP<small>STANDOFF 2 SIMULATOR</small></span></a>
+      <div class="side-label">MENU <i></i></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="cases"><span class="nav-icon">▦</span>Cases <span class="nav-count">03</span></button>
+        <button class="nav-link" data-view="inventory"><span class="nav-icon">▤</span>My inventory <span class="nav-count" id="inventoryNavCount">0</span></button>
+        <button class="nav-link" data-view="upgrade"><span class="nav-icon">⬈</span>Upgrade lab <span class="soon">SOON</span></button>
+      </nav>
+      <div class="side-label collection-label">COLLECTION <i></i></div>
+      <div class="collection-list">
+        <button class="collection-item selected" data-case="elite"><span class="collection-dot orange"></span>Elite case <span class="collection-price">89 G</span></button>
+        <button class="collection-item" data-case="neon"><span class="collection-dot pink"></span>Neon case <span class="collection-price">129 G</span></button>
+        <button class="collection-item" data-case="glacier"><span class="collection-dot blue"></span>Glacier case <span class="collection-price">179 G</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="online"><span class="pulse"></span> SIMULATOR ONLINE <span>v1.4.2</span></div>
+        <div class="side-note">Fan-made case simulator.<br>Not affiliated with AXLEBOLT.</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>SIMULATOR</span><b>/</b><span id="crumbPage">CASES</span></div>
+        <div class="top-actions"><div class="status-pill"><span class="pulse"></span> ALL SYSTEMS NORMAL</div><div class="balance"><span class="coin">G</span><span><small>YOUR BALANCE</small><strong id="balance">1,000</strong></span><button class="add-funds" id="addFunds" title="Add simulator credits">+</button></div><button class="avatar" aria-label="Player profile">P</button></div>
+      </header>
+
+      <section class="page-section" id="casesView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE DROP ZONE <span class="eyebrow-index">01 / 03</span></div><h1>OPEN A <em>CASE.</em></h1><p class="heading-copy">One spin. One shot. What are you pulling today?</p></div><div class="heading-side"><span class="live-dot"></span><span>DROP FEED <b>LIVE</b></span><div class="feed-avatars"><i>R</i><i>K</i><i>M</i><b>+28</b></div></div></div>
+
+        <div class="case-tabs" role="tablist" aria-label="Case selection">
+          <button class="case-tab active" data-case="elite"><span>01</span> ELITE CASE <b>89 G</b></button>
+          <button class="case-tab" data-case="neon"><span>02</span> NEON NIGHTS <b>129 G</b></button>
+          <button class="case-tab" data-case="glacier"><span>03</span> GLACIER <b>179 G</b></button>
+        </div>
+
+        <div class="case-stage" id="caseStage">
+          <div class="stage-grid"></div><div class="stage-glow" id="stageGlow"></div>
+          <div class="stage-topline"><span><i class="tiny-square"></i> <span id="stageLabel">ELITE COLLECTION</span></span><span class="case-serial">CASE No. <b id="caseSerial">0089</b></span></div>
+          <div class="stage-left-copy"><span class="vertical-tag">LIMITED DROP</span><div class="collection-title" id="collectionTitle">ELITE<br><i>CASE</i></div><div class="case-description" id="caseDescription">A hand-picked collection<br>for the bold and the lucky.</div><div class="drop-count"><b id="dropCount">12</b><span>UNIQUE SKINS<br>IN THIS CASE</span></div></div>
+          <div class="hero-case-wrap" id="heroCase"><div class="case-shadow"></div><div class="hero-case"><div class="case-top"></div><div class="case-rim"></div><div class="case-emblem">C<span>//</span>D</div><div class="case-stripe"></div><div class="case-lock"><span></span></div><div class="case-stamp">SUPPLY<br>DROP <b id="stampNum">08</b></div></div><div class="floating-tag tag-left">SERIES <b>04</b></div><div class="floating-tag tag-right">FIELD<br><b>TESTED</b></div></div>
+          <div class="stage-right-info"><span class="info-kicker">CASE CONTENTS</span><div class="rarity-stack" id="rarityStack"></div><button class="contents-link" id="contentsLink">VIEW ALL DROPS <span>↗</span></button></div>
+          <div class="stage-bottom"><div class="case-price"><span>OPEN FOR</span><strong><i>G</i><b id="casePrice">89</b></strong></div><button class="open-button" id="openCase"><span class="open-icon">↗</span><span>OPEN CASE</span><kbd>ENTER</kbd></button><button class="quick-toggle" id="quickToggle" aria-pressed="false"><span class="toggle-track"><i></i></span><span>QUICK OPEN</span></button><div class="opening-hint" id="openingHint">FAIR ODDS · EVERY DROP IS A SURPRISE</div></div>
+        </div>
+
+        <div class="lower-grid"><section class="recent-panel"><div class="section-head"><div><span class="section-kicker">AROUND THE COMMUNITY</span><h2>RECENT <em>DROPS</em></h2></div><button class="text-action" id="allDrops">VIEW ALL <span>↗</span></button></div><div class="recent-list" id="recentList"></div></section><section class="featured-panel"><div class="featured-header"><span class="section-kicker">THE ONE EVERYONE WANTS</span><span class="featured-tag">TOP TIER</span></div><div class="featured-art" id="featuredArt"></div><div class="featured-meta"><div><h3 id="featuredName">M4A1 · CYBERPUNK</h3><span id="featuredRarity">LEGENDARY · RIFLE</span></div><strong id="featuredValue">1,850 <i>G</i></strong></div><div class="featured-foot"><span>CHANCE TO DROP</span><b id="featuredChance">0.8%</b><span class="chance-line"><i></i></span></div></section></div>
+
+        <section class="odds-section"><div class="odds-head"><div><span class="section-kicker">NO HIDDEN NUMBERS</span><h2>DROP <em>RATES</em></h2></div><span class="odds-note">Odds are the same for every open.</span></div><div class="odds-grid" id="oddsGrid"></div></section>
+        <footer class="page-footer"><span>CASE//DROP <b>© 2025</b></span><span>SIMULATED ITEMS · NO REAL MONEY · HAVE FUN</span><span>MADE FOR THE COMMUNITY <i>✳</i></span></footer>
+      </section>
+
+      <section class="page-section inventory-view hidden" id="inventoryView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LOADOUT <span class="eyebrow-index">02 / 03</span></div><h1>MY <em>INVENTORY.</em></h1><p class="heading-copy">Every pull, all in one place. Sell items to fund your next drop.</p></div><div class="inventory-value"><small>COLLECTION VALUE</small><strong><i>G</i><span id="inventoryValue">0</span></strong></div></div>
+        <div class="inventory-toolbar"><div class="filter-tabs"><button class="filter-btn active" data-filter="all">ALL <b id="allCount">0</b></button><button class="filter-btn" data-filter="Rifle">RIFLES</button><button class="filter-btn" data-filter="Pistol">PISTOLS</button><button class="filter-btn" data-filter="Knife">KNIVES</button></div><button class="sell-all" id="sellAll">SELL ALL <span>↗</span></button></div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+      <section class="page-section hidden" id="upgradeView"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WORK IN PROGRESS</div><h1>UPGRADE <em>LAB.</em></h1><p class="heading-copy">The lab is being calibrated. Come back after your next drop.</p></div></div><div class="lab-placeholder"><span>⬈</span><h2>GOOD THINGS TAKE TIME.</h2><p>Turn duplicate skins into a chance at something legendary.</p><button class="open-button" id="backToCases">BACK TO CASES <span>↗</span></button></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="result-modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="result-overline"><span class="live-dot"></span> CASE OPENED <span id="resultSerial">DROP No. 0001</span></div><div class="result-rarity" id="resultRarity">LEGENDARY DROP</div><h2 id="resultTitle">M4A1 · CYBERPUNK</h2><div class="result-item-art" id="resultArt"></div><div class="result-details"><span id="resultCategory">RIFLE · ELITE COLLECTION</span><strong><i>G</i><span id="resultValue">1,850</span></strong></div><div class="result-actions"><button class="sell-button" id="sellItem">SELL FOR <b id="sellAmount">1,850 G</b></button><button class="keep-button" id="keepItem">KEEP ITEM <span>↗</span></button></div><button class="open-another" id="openAnother">OPEN ANOTHER CASE <span>↗</span></button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
